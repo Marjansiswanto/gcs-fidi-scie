@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIDI-SCIE HALE GCS | Telemetry Prototype</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div><span class="mark">FIDI<span>SCIE</span></span><small>HALE GROUND CONTROL · ENGINEERING PROTOTYPE</small></div>
+<div class="pill"><i></i> SIMULATION ONLY</div></header>
+<main>
+<section class="hero"><div><p class="eyebrow">FLIGHT SYSTEMS / TELEMETRY</p><h1>Ground Control Station</h1><p class="muted">Read-only telemetry visualization · Synthetic data source</p></div>
+<div class="status"><span>LINK</span><b id="link">SIM CONNECTED</b><span class="divider"></span><span>MODE</span><b>READ-ONLY</b></div></section>
+<section class="metrics">
+<article><label>ALTITUDE</label><strong><span id="alt">12,400</span><small> m</small></strong><div class="trend">Synthetic telemetry</div></article>
+<article><label>GROUND SPEED</label><strong><span id="speed">182</span><small> km/h</small></strong><div class="trend">Synthetic telemetry</div></article>
+<article><label>HEADING</label><strong><span id="heading">084</span><small> °</small></strong><div class="trend">Synthetic telemetry</div></article>
+<article><label>VERTICAL SPEED</label><strong><span id="vs">+0.8</span><small> m/s</small></strong><div class="trend">Synthetic telemetry</div></article>
+</section>
+<section class="layout">
+<article class="panel map"><div class="panelhead"><div><label>01 / NAVIGATION</label><h2>Position & Track</h2></div><span class="tag">SIMULATED</span></div>
+<div class="maparea"><div class="gridlines"></div><svg viewBox="0 0 700 340" aria-label="Synthetic route visualization"><path class="route" d="M90 270 C170 220 190 95 310 125 S480 245 610 70"/><circle cx="90" cy="270" r="5"/><circle cx="310" cy="125" r="5"/><circle cx="610" cy="70" r="5"/><g transform="translate(350 150)"><path class="plane" d="M0 -19 L5 -3 L25 5 L25 10 L5 7 L3 22 L-3 22 L-5 7 L-25 10 L-25 5 L-5 -3 Z"/></g></svg><div class="mapnote">LOCAL SIMULATION GRID<br>NO REAL POSITION / NO NAV DATA</div></div>
+<div class="panelfoot"><span>TRACK: TEST-ROUTE-01</span><span>FIX: SYNTHETIC</span></div></article>
+<article class="panel"><div class="panelhead"><div><label>02 / ATTITUDE</label><h2>Flight Instruments</h2></div><span class="tag">DEMO</span></div>
+<div class="attitude"><div class="horizon"><div class="sky"></div><div class="ground"></div><div class="pitchlines"></div><div class="bank">⌒</div><div class="aircraft">—⊕—</div></div></div>
+<div class="attread"><div><label>ROLL</label><b id="roll">+1.2°</b></div><div><label>PITCH</label><b id="pitch">+2.4°</b></div><div><label>YAW</label><b id="yaw">084°</b></div></div>
+</article>
+</section>
+<section class="layout lower">
+<article class="panel"><div class="panelhead"><div><label>03 / SYSTEM HEALTH</label><h2>Subsystem Monitor</h2></div><span class="tag green">NOMINAL · SIM</span></div>
+<div class="health"><div><span>Telemetry source</span><b>SIMULATOR</b></div><div><span>Data freshness</span><b>LIVE DEMO</b></div><div><span>Hardware interface</span><b>DISABLED</b></div><div><span>Command channel</span><b>NOT IMPLEMENTED</b></div><div><span>Safety interlock</span><b>DEMO ONLY</b></div></div></article>
+<article class="panel"><div class="panelhead"><div><label>04 / EVENT LOG</label><h2>System Events</h2></div><button id="pause">PAUSE DATA</button></div><ul class="events" id="events"><li><time>00:00:00</time><span>Prototype initialized — synthetic source active.</span></li><li><time>00:00:01</time><span>Hardware adapter disabled by default.</span></li><li><time>00:00:02</time><span>Read-only dashboard ready.</span></li></ul></article>
+</section>
+<footer>FIDI-SCIE · Prototype build 0.1 · NOT FOR FLIGHT · Not certified or safety-rated</footer>
+</main><script src="app.js"></script></body></html>

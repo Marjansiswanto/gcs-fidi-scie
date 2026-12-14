@@ -1,0 +1,59 @@
+{
+  "name": "FIDI-SCIE HALE GCS",
+  "version": "0.1",
+  "scope": "simulation and read-only telemetry prototype",
+  "deployment": "browser UI; local synthetic data",
+  "layers": [
+    {
+      "name": "Presentation",
+      "components": [
+        "Flight Display",
+        "Navigation View",
+        "System Health",
+        "Event Log"
+      ]
+    },
+    {
+      "name": "Application",
+      "components": [
+        "Telemetry Normalizer",
+        "State Store",
+        "Stale Data Monitor",
+        "Recorder/Replay"
+      ]
+    },
+    {
+      "name": "Adapter Boundary",
+      "components": [
+        "Simulator Adapter (future)",
+        "Read-only Device Adapter (future; disabled)",
+        "Schema Validation"
+      ]
+    },
+    {
+      "name": "Transport",
+      "components": [
+        "Local IPC/loopback in simulator only",
+        "No live vehicle endpoint configured"
+      ]
+    }
+  ],
+  "telemetry_contract": {
+    "timestamp": "ISO-8601 UTC",
+    "source": "SIM|REPLAY|DEVICE",
+    "sequence": "monotonic integer",
+    "units": "explicit SI units; display conversions only at presentation",
+    "validity": "valid|stale|invalid",
+    "fields": [
+      "position (synthetic in this starter)",
+      "altitude_m",
+      "ground_speed_mps",
+      "heading_deg",
+      "vertical_speed_mps",
+      "roll_deg",
+      "pitch_deg",
+      "system_health"
+    ]
+  },
+  "safety": "No operational flight command interface in this starter. Not certified or safety-rated."
+}
